@@ -83,7 +83,7 @@ int main(int argc, char **argv) {
   if (argc < 2) {
     puts("Invalid number of arguments.\nUsage: \n\"shred (listname)\" will "
          "remove the given list");
-    return 0;
+    return 1;
   } else {
     char *list = argv[1];
     if (argc == 3) {

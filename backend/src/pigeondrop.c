@@ -131,7 +131,7 @@ int main(int argc, char **argv) {
          "items "
          "from list\n\"pigeondrop -ws (or windowsill)\" should read all items "
          "across all lists due in the next 2 days");
-    return 0;
+    return 1;
   } else {
     char *command = argv[1];
     if (!strcmp(command, "-a")) {

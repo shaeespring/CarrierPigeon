@@ -49,9 +49,10 @@ extern int appendTask(char *message, char *listname) {
 
 #ifndef WEBSERVER
 int main(int argc, char **argv) {
+  int result = 0;
   if (argc < 3) {
     puts("Invalid number of arguments.\nUsage: pigeonfly (listname) -m (item)");
-    return 0;
+    return 1;
   }
   char *command = argv[2];
   char *listname = argv[1];
@@ -59,16 +60,16 @@ int main(int argc, char **argv) {
   if (!strcmp(command, "-m")) {
     if (argc < 4) {
       puts("Invalid number of arguments.\nUsage: pigeonfly (listname) -m (item)");
-      return 0;
+      return 1;
     }
     char *message = argv[3];
-    appendTask(message, listname);
+    result = appendTask(message, listname);
   }
   else {
     puts("Unknown command.\nUsage: pigeonfly (listname) -m (item)");
-    return 0;
+    return 1;
   }
 
-  return 0;
+  return result;
 }
 #endif
