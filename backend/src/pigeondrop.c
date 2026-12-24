@@ -25,10 +25,11 @@ int due_soon(FILE *output) {
   -user customization to choose times of windowsill catch
   */
 
-  Date *time = get_sys_time();
+  time_t now = time(NULL);
+  struct tm *tm_now = localtime(&now);
   // Get the string of local time
-  fprintf(output, "Items due by %d/%d/%d\n", time->month, time->day + 2,
-          time->year);
+  fprintf(output, "Items due by %d/%d/%d\n", tm_now->tm_mon + 1, tm_now->tm_mday + 2,
+          tm_now->tm_year + 1900);
   FILE *file_ptr;
   file_ptr = fopen(realpath(LISTS_AVAILABLE, NULL), "r");
   if (NULL == file_ptr) {
@@ -135,7 +136,7 @@ int main(int argc, char **argv) {
     char *command = argv[1];
     if (!strcmp(command, "-a")) {
       result = all_lists(stdout);
-    } else if (!strcmp(command, "-ws") | !strcmp(command, "-windowsill")) {
+    } else if (!strcmp(command, "-ws") || !strcmp(command, "-windowsill")) {
       result = due_soon(stdout);
       // TODO: having settings to make the windowsill set to more/less than 2
       // days
@@ -143,5 +144,6 @@ int main(int argc, char **argv) {
       result = given_list(stdout, command);
     }
   }
+  return result;
 }
 #endif

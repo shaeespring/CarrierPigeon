@@ -39,7 +39,7 @@ extern int pigeonshred(FILE *output, char *listname) {
     rename(strcat(LISTS_DIR, "all_available.txt.new"), LISTS_AVAILABLE);
     remove(list);
     free(list);
-    fprintf(output, "%s completed! Congrats!", list);
+    fprintf(output, "%s completed! Congrats!\n", list);
     return 0;
   }
 }
@@ -72,13 +72,14 @@ int taskshred(FILE *output, char *listname, char *task) {
     rename(strcat(LISTS_DIR, "list.txt.new"), list);
     remove(list);
     free(list);
-    fprintf(output, "%s completed! Congrats!", task);
+    fprintf(output, "%s completed! Congrats!\n", task);
     return 0;
   }
 }
 
 #ifndef WEBSERVER
 int main(int argc, char **argv) {
+  int result = 0;
   if (argc < 2) {
     puts("Invalid number of arguments.\nUsage: \n\"shred (listname)\" will "
          "remove the given list");
@@ -87,10 +88,11 @@ int main(int argc, char **argv) {
     char *list = argv[1];
     if (argc == 3) {
       char *task = argv[2];
-      taskshred(stdout, list, task);
+      result = taskshred(stdout, list, task);
     } else {
-      pigeonshred(stdout, list);
+      result = pigeonshred(stdout, list);
     }
   }
+  return result;
 }
 #endif

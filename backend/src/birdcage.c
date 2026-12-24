@@ -80,7 +80,6 @@ int contains_list(char *filename) {
   while (strlen(s) > 1) {
     if (!strcmp(s, filename)) {
       contains_list = 1; // listname is in list
-      printf("Is in all_available");
       break;
     }
     s = read_line(ptrlists);
