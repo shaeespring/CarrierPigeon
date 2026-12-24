@@ -22,11 +22,12 @@ extern int pigeonshred(FILE *output, char *listname) {
     return EXIT_FAILURE;
   } else {
     FILE *all = fopen(LISTS_AVAILABLE, "r");
-    FILE *new = fopen("all_available.txt.new", "w");
+    FILE *new = fopen(strcat(LISTS_DIR, "all_available.txt.new"), "w");
     while (!feof(all)) {
       char *line = read_line(all);
       if (strcmp(line, listname)) {
         fprintf(new, "%s", line);
+        fputc('\0', new);
       }
     }
     fclose(all);
@@ -35,9 +36,10 @@ extern int pigeonshred(FILE *output, char *listname) {
     char *list =
         malloc(strlen(listname) + strlen(LISTS_DIR) + strlen(".txt") + 1);
     sprintf(list, LISTS_DIR "%s.txt", listname);
+    rename(strcat(LISTS_DIR, "all_available.txt.new"), LISTS_AVAILABLE);
     remove(list);
+    free(list);
     fprintf(output, "%s completed! Congrats!", list);
-    rename("all_available.txt.new", LISTS_AVAILABLE);
     return 0;
   }
 }
@@ -57,17 +59,20 @@ int taskshred(FILE *output, char *listname, char *task) {
     return EXIT_FAILURE;
   } else {
     FILE *tasks = fopen(list, "r");
-    FILE *new = fopen("list.txt.new", "w");
+    FILE *new = fopen(strcat(LISTS_DIR, "list.txt.new"), "w");
     while (!feof(tasks)) {
       char *line = read_line(tasks);
       if (strcmp(line, task)) {
         fprintf(new, "%s", line);
+        fputc('\0', new);
       }
     }
     fclose(new);
+    fclose(tasks);
+    rename(strcat(LISTS_DIR, "list.txt.new"), list);
     remove(list);
+    free(list);
     fprintf(output, "%s completed! Congrats!", task);
-    rename("list.txt.new", list);
     return 0;
   }
 }
