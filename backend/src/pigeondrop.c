@@ -137,9 +137,11 @@ int main(int argc, char **argv) {
     if (!strcmp(command, "-a")) {
       result = all_lists(stdout);
     } else if (!strcmp(command, "-ws") || !strcmp(command, "-windowsill")) {
-      result = due_soon(stdout);
+      fprintf(stdout, "Note: Windowsill is a work in progress, and is not fully functional\n");
+      // result = due_soon(stdout);
       // TODO: having settings to make the windowsill set to more/less than 2
       // days
+      return 1;
     } else {
       result = given_list(stdout, command);
     }
